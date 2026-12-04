@@ -5,6 +5,7 @@ import json
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 from unittest import mock
 
@@ -74,7 +75,7 @@ class SCD2LabTests(unittest.TestCase):
         self.assertEqual(rows[0]["segment"], "enterprise")
         self.assertEqual(rows[0]["source_event_id"], "evt-c3-002")
         self.assertEqual(rows[0]["is_current"], 1)
-        with sqlite3.connect(self.database) as connection:
+        with closing(sqlite3.connect(self.database)) as connection:
             self.assertEqual(
                 connection.execute(
                     "SELECT COUNT(*) FROM customer_events WHERE customer_id = 'cust-003'"
@@ -136,7 +137,7 @@ class SCD2LabTests(unittest.TestCase):
             apply_events(ambiguous, self.database)
 
         self.assertEqual(verify(self.database)["status"], "pass")
-        with sqlite3.connect(self.database) as connection:
+        with closing(sqlite3.connect(self.database)) as connection:
             self.assertEqual(
                 connection.execute(
                     "SELECT COUNT(*) FROM customer_events WHERE event_id = 'evt-c2-ambiguous'"
@@ -170,10 +171,11 @@ class SCD2LabTests(unittest.TestCase):
 
     def test_verification_reconciles_dimension_to_ledger(self):
         apply_events(INITIAL, self.database)
-        with sqlite3.connect(self.database) as connection:
-            connection.execute(
-                "UPDATE dim_customer SET segment = 'tampered' WHERE customer_id = 'cust-002'"
-            )
+        with closing(sqlite3.connect(self.database)) as connection:
+            with connection:
+                connection.execute(
+                    "UPDATE dim_customer SET segment = 'tampered' WHERE customer_id = 'cust-002'"
+                )
 
         result = verify(self.database)
 
@@ -182,33 +184,34 @@ class SCD2LabTests(unittest.TestCase):
 
     def test_constraints_and_verification_detect_invalid_intervals(self):
         apply_events(INITIAL, self.database)
-        with sqlite3.connect(self.database) as connection:
-            current = connection.execute(
-                "SELECT * FROM dim_customer WHERE customer_id = 'cust-002'"
-            ).fetchone()
-            with self.assertRaises(sqlite3.IntegrityError):
+        with closing(sqlite3.connect(self.database)) as connection:
+            with connection:
+                current = connection.execute(
+                    "SELECT * FROM dim_customer WHERE customer_id = 'cust-002'"
+                ).fetchone()
+                with self.assertRaises(sqlite3.IntegrityError):
+                    connection.execute(
+                        "INSERT INTO dim_customer VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                        (
+                            "cus_extra_current",
+                            "cust-002",
+                            current[2],
+                            current[3],
+                            "2026-02-01T00:00:00+00:00",
+                            None,
+                            1,
+                            current[7],
+                        ),
+                    )
+                with self.assertRaises(sqlite3.IntegrityError):
+                    connection.execute(
+                        "UPDATE dim_customer SET effective_to = effective_from "
+                        "WHERE customer_id = 'cust-001' AND is_current = 0"
+                    )
                 connection.execute(
-                    "INSERT INTO dim_customer VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                    (
-                        "cus_extra_current",
-                        "cust-002",
-                        current[2],
-                        current[3],
-                        "2026-02-01T00:00:00+00:00",
-                        None,
-                        1,
-                        current[7],
-                    ),
-                )
-            with self.assertRaises(sqlite3.IntegrityError):
-                connection.execute(
-                    "UPDATE dim_customer SET effective_to = effective_from "
+                    "UPDATE dim_customer SET effective_to = '2026-04-01T00:00:00+00:00' "
                     "WHERE customer_id = 'cust-001' AND is_current = 0"
                 )
-            connection.execute(
-                "UPDATE dim_customer SET effective_to = '2026-04-01T00:00:00+00:00' "
-                "WHERE customer_id = 'cust-001' AND is_current = 0"
-            )
 
         result = verify(self.database)
 
