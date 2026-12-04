@@ -1,0 +1,2 @@
+event_id,customer_id,effective_at,source_order,customer_name,segment
+evt-c1-002,cust-001,2026-02-01T00:00:00Z,20,Asha Fictional,growth

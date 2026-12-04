@@ -12,6 +12,7 @@ Work through the milestones in order, but use the experience labels only as a gu
 ## Reliable pipelines (~2 years)
 
 - Extend Lab 01 to handle source schema changes, late-arriving updates, backfills, and partitioned runs.
+- Build and verify historical customer versions with the local [SCD Type 2 lab](../labs/04-scd2/README.md), including late-arriving changes and as-of joins.
 - Add metrics for input count, rejected rows, lag/freshness, duration, and reconciliation. Define alert thresholds and runbook steps.
 - Add data tests at source and model boundaries. Compare orchestration choices and implement a DAG in a *separate* optional lab.
 - Interview focus: debugging failures, incremental loads, retries, warehouse modeling, tests, CI.

@@ -51,9 +51,14 @@ To rehearse schema evolution without a registry service, use the executable
 versioned contracts, validates representative records, and walks through
 consumer-first, producer-first, verification, and rollback decisions.
 
+To practice historical dimensional modeling, use the standard-library
+[SCD Type 2 lab](labs/04-scd2/README.md). It covers stable event keys,
+half-open intervals, late arrivals, idempotent replay, equal-time ordering,
+integrity checks, and as-of joins with fictional customer/order fixtures.
+
 ## What is in this release
 
-- A tested, local batch pipeline, sample dataset, and SQL practice lab.
+- A tested local batch pipeline plus SQL, data-contract, and SCD Type 2 labs.
 - Four experience-based learning tracks with explicit outcomes.
 - Interview questions with answer rubrics, not memorized scripts.
 - [Engineering standards](docs/engineering-standards.md) for future labs.
