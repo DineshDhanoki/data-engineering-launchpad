@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import sqlite3
+from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -137,7 +138,7 @@ def initialize(connection: sqlite3.Connection) -> None:
 def apply_events(source: Path, database: Path) -> dict[str, int]:
     events, input_rows = read_events(source)
     database.parent.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(database) as connection:
+    with closing(sqlite3.connect(database)) as connection:
         initialize(connection)
         inserted = 0
         affected = set()
@@ -224,7 +225,7 @@ def surrogate_key(event: CustomerEvent) -> str:
 
 
 def dimension_rows(database: Path) -> list[dict[str, object]]:
-    with _open_existing(database) as connection:
+    with closing(_open_existing(database)) as connection:
         columns = [item[1] for item in connection.execute("PRAGMA table_info(dim_customer)")]
         return [
             dict(zip(columns, row, strict=True))
@@ -235,7 +236,7 @@ def dimension_rows(database: Path) -> list[dict[str, object]]:
 
 
 def verify(database: Path) -> dict[str, object]:
-    with _open_existing(database) as connection:
+    with closing(_open_existing(database)) as connection:
         counts = _counts(connection)
         violations = []
         duplicate_current = connection.execute("""
@@ -324,7 +325,7 @@ def as_of_orders(database: Path, source: Path) -> list[dict[str, object]]:
             canonical_timestamp(row["ordered_at"], field="ordered_at", row_number=row_number),
             amount_cents,
         ))
-    with _open_existing(database) as connection:
+    with closing(_open_existing(database)) as connection:
         connection.execute(
             "CREATE TEMP TABLE orders(order_id TEXT, customer_id TEXT, ordered_at TEXT, amount_cents INTEGER)"
         )
