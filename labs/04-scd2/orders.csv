@@ -1,0 +1,6 @@
+order_id,customer_id,ordered_at,amount_cents
+ord-001,cust-001,2026-01-15T12:00:00Z,1000
+ord-002,cust-001,2026-02-01T00:00:00Z,2000
+ord-003,cust-001,2026-03-05T12:00:00Z,3000
+ord-004,cust-002,2026-02-10T12:00:00Z,4000
+ord-005,cust-003,2026-02-01T00:00:00Z,5000

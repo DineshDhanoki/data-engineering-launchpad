@@ -1,0 +1,7 @@
+event_id,customer_id,effective_at,source_order,customer_name,segment
+evt-c1-001,cust-001,2026-01-01T00:00:00Z,10,Asha Fictional,consumer
+evt-c1-003,cust-001,2026-03-01T00:00:00Z,30,Asha Fictional,enterprise
+evt-c2-001,cust-002,2026-01-15T00:00:00Z,10,Ravi Fictional,small_business
+evt-c3-001,cust-003,2026-02-01T00:00:00Z,10,Meera Fictional,consumer
+evt-c3-002,cust-003,2026-02-01T00:00:00Z,20,Meera Fictional,enterprise
+evt-c2-001,cust-002,2026-01-15T00:00:00Z,10,Ravi Fictional,small_business
