@@ -20,7 +20,7 @@ Work through the milestones in order, but use the experience labels only as a gu
 ## Platform engineering (~4 years)
 
 - Design storage, compute, and orchestration for a larger workload. Document cost, security, recovery, and migration trade-offs.
-- Compare CDC with periodic extraction; batch with streaming; star schema with normalized models; lakehouse with warehouse.
+- Compare CDC with periodic extraction using the local [CDC replay lab](../labs/05-cdc/README.md); compare batch with streaming, star schema with normalized models, and lakehouse with warehouse.
 - Add lineage, data ownership, contracts, access control, and SLOs to a capstone architecture.
 - Interview focus: partitioning, skew, query plans, observability, disaster recovery, stakeholder trade-offs.
 
@@ -35,7 +35,7 @@ Work through the milestones in order, but use the experience labels only as a gu
 
 1. SQL modeling and dbt data tests, using the [official data-test guide](https://docs.getdbt.com/docs/build/data-tests).
 2. Orchestration and retry-safe tasks, using [Airflow best practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).
-3. CDC and streaming with a reproducible local fixture and documented failure semantics.
+3. Extend the local CDC fixture toward streaming concepts without claiming distributed exactly-once behavior.
 4. Columnar files, partitioning, and query-plan benchmarks with measured costs.
 5. Cloud deployment examples, each with teardown and spending guidance.
 

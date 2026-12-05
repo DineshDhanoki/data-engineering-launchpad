@@ -1,0 +1,2 @@
+source_position,event_id,operation,customer_id,customer_name,segment
+101,evt-101,update,cust-001,Asha Fictional,conflicting_segment
