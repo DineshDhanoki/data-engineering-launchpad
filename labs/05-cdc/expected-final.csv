@@ -1,0 +1,5 @@
+customer_id,customer_name,segment,last_position
+cust-001,Asha Fictional,enterprise,101
+cust-002,Ravi Fictional,enterprise,103
+cust-004,Nikhil Fictional,growth,105
+cust-005,Sana Fictional,small_business,106

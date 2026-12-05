@@ -56,9 +56,14 @@ To practice historical dimensional modeling, use the standard-library
 half-open intervals, late arrivals, idempotent replay, equal-time ordering,
 integrity checks, and as-of joins with fictional customer/order fixtures.
 
+To practice snapshot handoff and ordered change recovery, use the standard-library
+[CDC replay lab](labs/05-cdc/README.md). It covers insert/update/delete events,
+durable checkpoints, duplicate delivery, source-position gaps, transactional
+failure injection, restart, and expected-state reconciliation.
+
 ## What is in this release
 
-- A tested local batch pipeline plus SQL, data-contract, and SCD Type 2 labs.
+- A tested local batch pipeline plus SQL, data-contract, SCD Type 2, and CDC replay labs.
 - Four experience-based learning tracks with explicit outcomes.
 - Interview questions with answer rubrics, not memorized scripts.
 - [Engineering standards](docs/engineering-standards.md) for future labs.

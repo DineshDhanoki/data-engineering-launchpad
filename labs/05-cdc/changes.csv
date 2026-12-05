@@ -1,0 +1,8 @@
+source_position,event_id,operation,customer_id,customer_name,segment
+101,evt-101,update,cust-001,Asha Fictional,enterprise
+102,evt-102,insert,cust-004,Nikhil Fictional,consumer
+102,evt-102,insert,cust-004,Nikhil Fictional,consumer
+103,evt-103,update,cust-002,Ravi Fictional,enterprise
+104,evt-104,delete,cust-003,,
+105,evt-105,update,cust-004,Nikhil Fictional,growth
+106,evt-106,insert,cust-005,Sana Fictional,small_business
