@@ -27,8 +27,8 @@ Work through the milestones in order, but use the experience labels only as a gu
 
 ## Senior/lead (~6+ years)
 
-- Write an architecture decision record for a multi-team platform and an incident retrospective for a broken data product.
-- Plan migration with rollback, governance, privacy classification, and spend controls.
+- Complete the [senior data-platform architecture capstone](capstone/README.md), including ADRs and an incident retrospective for a broken data product.
+- Defend its migration rollback, governance, privacy classification, recovery, capacity, and spend controls under changed assumptions.
 - Demonstrate mentoring: review a junior contributor's pipeline for correctness and operational risk.
 - Interview focus: system design, roadmap prioritization, operational excellence, leadership, and communication.
 

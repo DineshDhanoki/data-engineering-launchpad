@@ -66,9 +66,14 @@ To measure columnar layout trade-offs without unsupported speed claims, use the 
 synthetic orders, compares unpartitioned and month-partitioned datasets, records repeated
 timings and machine context, and requires query-plan evidence for pruning.
 
+For senior/lead architecture practice, use the [data-platform architecture capstone](docs/capstone/README.md).
+Its fictional multi-region scenario includes machine-checked assumptions, accessible diagrams,
+contracts and ownership, SLOs/runbooks, capacity and cost sensitivity, ADRs, staged migration,
+failure analysis, an incident retrospective, a 90-day plan, and an evidence-based rubric.
+
 ## What is in this release
 
-- A tested local batch pipeline plus SQL, data-contract, SCD Type 2, CDC replay, and optional Parquet labs.
+- Tested pipeline/modeling labs plus a senior data-platform architecture capstone.
 - Four experience-based learning tracks with explicit outcomes.
 - Interview questions with answer rubrics, not memorized scripts.
 - [Engineering standards](docs/engineering-standards.md) for future labs.
