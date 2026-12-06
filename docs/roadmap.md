@@ -21,6 +21,7 @@ Work through the milestones in order, but use the experience labels only as a gu
 
 - Design storage, compute, and orchestration for a larger workload. Document cost, security, recovery, and migration trade-offs.
 - Compare CDC with periodic extraction using the local [CDC replay lab](../labs/05-cdc/README.md); compare batch with streaming, star schema with normalized models, and lakehouse with warehouse.
+- Measure partition pruning, file counts, and machine-specific timings with the optional [Parquet benchmark](../labs/06-parquet/README.md).
 - Add lineage, data ownership, contracts, access control, and SLOs to a capstone architecture.
 - Interview focus: partitioning, skew, query plans, observability, disaster recovery, stakeholder trade-offs.
 
@@ -36,7 +37,7 @@ Work through the milestones in order, but use the experience labels only as a gu
 1. SQL modeling and dbt data tests, using the [official data-test guide](https://docs.getdbt.com/docs/build/data-tests).
 2. Orchestration and retry-safe tasks, using [Airflow best practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).
 3. Extend the local CDC fixture toward streaming concepts without claiming distributed exactly-once behavior.
-4. Columnar files, partitioning, and query-plan benchmarks with measured costs.
+4. Extend the local Parquet benchmark toward object-storage and distributed-engine cost models.
 5. Cloud deployment examples, each with teardown and spending guidance.
 
 Do not add a tool simply because it is fashionable. A module needs learning objectives, setup, a runnable exercise, automated checks, failure cases, source links, and a dated review note.

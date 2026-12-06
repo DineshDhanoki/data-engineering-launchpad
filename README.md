@@ -61,9 +61,14 @@ To practice snapshot handoff and ordered change recovery, use the standard-libra
 durable checkpoints, duplicate delivery, source-position gaps, transactional
 failure injection, restart, and expected-state reconciliation.
 
+To measure columnar layout trade-offs without unsupported speed claims, use the optional
+[Parquet partition benchmark](labs/06-parquet/README.md). It generates deterministic
+synthetic orders, compares unpartitioned and month-partitioned datasets, records repeated
+timings and machine context, and requires query-plan evidence for pruning.
+
 ## What is in this release
 
-- A tested local batch pipeline plus SQL, data-contract, SCD Type 2, and CDC replay labs.
+- A tested local batch pipeline plus SQL, data-contract, SCD Type 2, CDC replay, and optional Parquet labs.
 - Four experience-based learning tracks with explicit outcomes.
 - Interview questions with answer rubrics, not memorized scripts.
 - [Engineering standards](docs/engineering-standards.md) for future labs.
