@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Typed order-version events; grain is one row per order_id and version.
+    columns:
+      - name: order_id
+        description: Stable synthetic business key.
+        data_tests:
+          - not_null
+      - name: version
+        description: Monotonic source version within an order.
+        data_tests:
+          - not_null
+      - name: customer_id
+        description: Synthetic customer key owned by the source fixture.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('customers')
+                field: customer_id
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [pending, paid, refunded, canceled]
+      - name: amount_cents
+        description: Integer cents; floats are intentionally avoided for reconciliation.
+        data_tests:
+          - not_null
+      - name: updated_at
+        data_tests:
+          - not_null
