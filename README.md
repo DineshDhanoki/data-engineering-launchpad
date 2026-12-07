@@ -66,6 +66,11 @@ To measure columnar layout trade-offs without unsupported speed claims, use the 
 synthetic orders, compares unpartitioned and month-partitioned datasets, records repeated
 timings and machine context, and requires query-plan evidence for pruning.
 
+To practice model boundaries and data testing with an isolated optional dependency, use the local
+[dbt + DuckDB lab](labs/07-dbt/README.md). It builds typed staging/current/revenue models, proves
+schema and relationship tests, deliberately introduces a schema-valid revenue defect, and verifies
+failure plus deterministic recovery without credentials or external services.
+
 For senior/lead architecture practice, use the [data-platform architecture capstone](docs/capstone/README.md).
 Its fictional multi-region scenario includes machine-checked assumptions, accessible diagrams,
 contracts and ownership, SLOs/runbooks, capacity and cost sensitivity, ADRs, staged migration,
@@ -82,7 +87,7 @@ failure analysis, an incident retrospective, a 90-day plan, and an evidence-base
 
 ## What is not yet implemented
 
-Airflow/dbt orchestration, streaming, a cloud deployment, a distributed warehouse, dashboards, and real production data are roadmap items—not features we pretend to have. Start with an [issue](.github/ISSUE_TEMPLATE/learning-module.md) if you want to help build one.
+Airflow orchestration, streaming, a cloud deployment, a distributed warehouse, dashboards, and real production data are roadmap items—not features we pretend to have. The optional local dbt lab teaches model/test boundaries, not a production dbt deployment. Start with an [issue](.github/ISSUE_TEMPLATE/learning-module.md) if you want to help build one.
 
 ## Why these practices?
 

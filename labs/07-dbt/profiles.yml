@@ -1,0 +1,13 @@
+launchpad_dbt_lab:
+  target: valid
+  outputs:
+    valid:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH') }}"
+      schema: main
+      threads: 1
+    failure:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH') }}"
+      schema: main
+      threads: 1

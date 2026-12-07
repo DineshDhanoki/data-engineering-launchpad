@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: current_orders
+    description: Latest version of each order; grain is exactly one row per order_id.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('customers')
+                field: customer_id
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [pending, paid, refunded, canceled]
+
+  - name: daily_revenue
+    description: Paid current orders by UTC update date; grain is one row per revenue_date.
+    columns:
+      - name: revenue_date
+        data_tests:
+          - not_null
+          - unique
+      - name: revenue_cents
+        data_tests:
+          - not_null

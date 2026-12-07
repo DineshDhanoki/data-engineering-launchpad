@@ -6,3 +6,6 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 generated/
+/labs/07-dbt/dbt_packages/
+/labs/07-dbt/logs/
+/labs/07-dbt/target/

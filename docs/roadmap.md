@@ -14,7 +14,7 @@ Work through the milestones in order, but use the experience labels only as a gu
 - Extend Lab 01 to handle source schema changes, late-arriving updates, backfills, and partitioned runs.
 - Build and verify historical customer versions with the local [SCD Type 2 lab](../labs/04-scd2/README.md), including late-arriving changes and as-of joins.
 - Add metrics for input count, rejected rows, lag/freshness, duration, and reconciliation. Define alert thresholds and runbook steps.
-- Add data tests at source and model boundaries. Compare orchestration choices and implement a DAG in a *separate* optional lab.
+- Practice source/model boundaries, lineage, schema tests, and business reconciliation in the optional [local dbt lab](../labs/07-dbt/README.md). Compare orchestration choices and implement a DAG in a *separate* optional lab.
 - Interview focus: debugging failures, incremental loads, retries, warehouse modeling, tests, CI.
 
 ## Platform engineering (~4 years)
@@ -34,10 +34,9 @@ Work through the milestones in order, but use the experience labels only as a gu
 
 ## Planned modules (contributors welcome)
 
-1. SQL modeling and dbt data tests, using the [official data-test guide](https://docs.getdbt.com/docs/build/data-tests).
-2. Orchestration and retry-safe tasks, using [Airflow best practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).
-3. Extend the local CDC fixture toward streaming concepts without claiming distributed exactly-once behavior.
-4. Extend the local Parquet benchmark toward object-storage and distributed-engine cost models.
-5. Cloud deployment examples, each with teardown and spending guidance.
+1. Orchestration and retry-safe tasks, using [Airflow best practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).
+2. Extend the local CDC fixture toward streaming concepts without claiming distributed exactly-once behavior.
+3. Extend the local Parquet benchmark toward object-storage and distributed-engine cost models.
+4. Cloud deployment examples, each with teardown and spending guidance.
 
 Do not add a tool simply because it is fashionable. A module needs learning objectives, setup, a runnable exercise, automated checks, failure cases, source links, and a dated review note.

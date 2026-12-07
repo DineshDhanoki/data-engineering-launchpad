@@ -1,0 +1,28 @@
+name: launchpad_dbt_lab
+version: 1.0.0
+config-version: 2
+
+profile: launchpad_dbt_lab
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  orders_fixture: orders_valid
+
+models:
+  launchpad_dbt_lab:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  launchpad_dbt_lab:
+    +quote_columns: false
