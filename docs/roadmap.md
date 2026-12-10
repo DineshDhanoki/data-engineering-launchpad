@@ -28,6 +28,9 @@ Work through the milestones in order, but use the experience labels only as a gu
 ## Senior/lead (~6+ years)
 
 - Complete the [senior data-platform architecture capstone](capstone/README.md), including ADRs and an incident retrospective for a broken data product.
+- Run the executable [data-incident recovery game day](../labs/08-incident-game-day/README.md):
+  separate process health from correctness, contain publication, recover through an injected
+  interruption, and defend the evidence used to close the incident.
 - Defend its migration rollback, governance, privacy classification, recovery, capacity, and spend controls under changed assumptions.
 - Demonstrate mentoring: review a junior contributor's pipeline for correctness and operational risk.
 - Interview focus: system design, roadmap prioritization, operational excellence, leadership, and communication.

@@ -1,0 +1,25 @@
+{
+  "incident_commander_role": "",
+  "severity": "",
+  "severity_reason": "",
+  "affected_window": "",
+  "containment_decision": "",
+  "recovery_strategy": "",
+  "stakeholder_update": "",
+  "owner_roles": [],
+  "timeline": [],
+  "facts": [],
+  "assumptions": [],
+  "decisions": [],
+  "hindsight": [],
+  "verification_evidence": [],
+  "actions": [
+    {
+      "description": "",
+      "category": "prevention",
+      "owner_role": "",
+      "due": "",
+      "evidence": ""
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+order_id,customer_id,order_date,amount_cents,status,updated_at,sales_channel
+inc-100,fictional-customer-1,2026-01-05,5000,paid,2026-01-05T09:00:00+00:00,web
+inc-101,fictional-customer-2,2026-01-05,2500,paid,2026-01-05T10:00:00+00:00,store
+inc-101,fictional-customer-2,2026-01-05,2500,refunded,2026-01-06T08:00:00+00:00,store
+inc-102,fictional-customer-3,2026-01-06,1800,paid,2026-01-06T09:00:00+00:00,web
+inc-103,fictional-customer-4,2026-01-06,900,cancelled,2026-01-06T10:00:00+00:00,partner
+inc-104,fictional-customer-5,2026-01-06,700,pending,2026-01-06T11:00:00+00:00,web
