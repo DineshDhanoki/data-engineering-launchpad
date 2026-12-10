@@ -71,6 +71,11 @@ To practice model boundaries and data testing with an isolated optional dependen
 schema and relationship tests, deliberately introduces a schema-valid revenue defect, and verifies
 failure plus deterministic recovery without credentials or external services.
 
+To practice operational response when a pipeline succeeds but publishes incorrect business data,
+use the executable [data-incident recovery game day](labs/08-incident-game-day/README.md). It
+provides bounded synthetic evidence, rollback/replay and forward-repair paths, interruption-safe
+recovery, machine-checked final state, communication templates, and an evidence-based answer key.
+
 For senior/lead architecture practice, use the [data-platform architecture capstone](docs/capstone/README.md).
 Its fictional multi-region scenario includes machine-checked assumptions, accessible diagrams,
 contracts and ownership, SLOs/runbooks, capacity and cost sensitivity, ADRs, staged migration,

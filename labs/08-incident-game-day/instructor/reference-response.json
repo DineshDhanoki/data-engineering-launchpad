@@ -1,0 +1,73 @@
+{
+  "incident_commander_role": "data-platform-on-call",
+  "severity": "SEV-2 fictional data correctness",
+  "severity_reason": "One named finance dashboard consumed an incorrect daily partition; broader consumer impact remains to confirm.",
+  "affected_window": "2026-01-07T09:42:02Z to containment at 2026-01-07T10:15:00Z",
+  "containment_decision": "Disable publication while preserving the database and evidence directory.",
+  "recovery_strategy": "Rollback to revenue-1.0.0 and replay the trusted synthetic input.",
+  "stakeholder_update": "The fictional revenue dashboard is unreliable for 2026-01-05. Publication is paused while the data team reconciles the affected data and checks for other consumers.",
+  "owner_roles": [
+    "data-platform-on-call",
+    "analytics-engineering",
+    "fictional-finance-product-owner"
+  ],
+  "timeline": [
+    "09:35 revenue-2.0.0 deployed",
+    "09:42 run completed successfully and published incorrect revenue",
+    "10:00 reconciliation detected one mismatched partition",
+    "10:15 publication disabled"
+  ],
+  "facts": [
+    "The pipeline process exited zero.",
+    "Schema, row-count, and freshness checks passed.",
+    "The 2026-01-05 revenue partition failed reconciliation.",
+    "Deployment revenue-2.0.0 changed the publication source to event history."
+  ],
+  "assumptions": [
+    "The consumer report represents the only affected fictional dashboard.",
+    "The committed synthetic input is the trusted replay source."
+  ],
+  "decisions": [
+    "Contain before changing data.",
+    "Use rollback and replay because the previous rule and trusted input are available."
+  ],
+  "hindsight": [
+    "A process-success signal was treated as publication correctness.",
+    "The change should have been tested against a paid-then-refunded order."
+  ],
+  "verification_evidence": [
+    "Silver-to-gold reconciliation passes.",
+    "Published revenue equals baseline-revenue.json.",
+    "No duplicate logical versions exist and the checkpoint remains source-position-0006."
+  ],
+  "actions": [
+    {
+      "description": "Add a paid-then-refunded fixture that blocks publication when historical and current-state revenue differ.",
+      "category": "prevention",
+      "owner_role": "analytics-engineering",
+      "due": "day 7",
+      "evidence": "CI fails on the defective bronze-history aggregation and passes on current-state aggregation."
+    },
+    {
+      "description": "Page the data-product owner when monetary reconciliation fails even if freshness is healthy.",
+      "category": "detection",
+      "owner_role": "data-observability",
+      "due": "day 10",
+      "evidence": "A synthetic mismatch exercise produces the expected notification and owner acknowledgement."
+    },
+    {
+      "description": "Document and test the publication-disable control independently of pipeline execution.",
+      "category": "containment",
+      "owner_role": "data-platform",
+      "due": "day 14",
+      "evidence": "The game-day containment step disables publication without deleting evidence."
+    },
+    {
+      "description": "Run both recovery strategies after an injected interruption and require identical reconciled results.",
+      "category": "recovery",
+      "owner_role": "data-platform",
+      "due": "day 14",
+      "evidence": "Automated retry tests pass at the containment and repair boundaries."
+    }
+  ]
+}
